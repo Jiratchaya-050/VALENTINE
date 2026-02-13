@@ -1,0 +1,403 @@
+/* ================= WHITE CARD ================= */
+.white-card {
+  width: 340px;
+  padding: 32px 24px;
+  border-radius: 28px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 30px 60px rgba(255, 105, 180, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.8);
+
+  animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ================= PIN PAGE ================= */
+.pin-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 28px;
+  border-radius: 30px;
+  width: 320px;
+
+  box-shadow:
+    0 30px 70px rgba(255, 47, 146, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.9);
+}
+
+.lock-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #ff5fa2;
+}
+
+/* ================= PIN DOTS ================= */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 105, 180, 0.35);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dot.filled {
+  background: linear-gradient(135deg, #ff7ab8, #ff2f92);
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(255, 47, 146, 0.8);
+}
+
+/* ================= KEYPAD ================= */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.keypad button {
+  height: 52px;
+  border-radius: 18px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #c7005d;
+
+  box-shadow:
+    inset 0 0 10px rgba(255, 182, 193, 0.35),
+    0 8px 18px rgba(255, 105, 180, 0.25);
+}
+
+.keypad .action {
+  background: rgba(255, 230, 240, 0.9);
+}
+
+.keypad .confirm {
+  background: linear-gradient(135deg, #ff7ab8, #ff2f92);
+  color: white;
+  font-weight: 600;
+}
+
+/* ================= MEMORY GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.grid .card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.grid img {
+  width: 100%;
+  border-radius: 14px;
+  margin-top: 6px;
+}
+
+/* ================= FLOATING HEART ================= */
+.heart {
+  position: fixed;
+  bottom: -40px;
+  animation: floatUpSoft 8s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes floatUpSoft {
+  0% {
+    transform: translateY(110vh) scale(0.7);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(-30vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ================= PAGE ================= */
+.cute-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ================= TEXT ================= */
+.cute-text {
+  animation: popText 1.4s ease;
+}
+
+@keyframes popText {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= CIRCLE IMAGE ================= */
+.circle-wrap {
+  margin: 16px 0 24px;
+  padding: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9acb, #ff2f92);
+  animation: glowPulse 2.6s ease-in-out infinite;
+}
+
+.circle-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: white;
+  padding: 4px;
+
+  box-shadow:
+    0 18px 40px rgba(255, 105, 180, 0.45),
+    inset 0 0 14px rgba(255, 255, 255, 0.9);
+
+  animation: floatCute 3.2s ease-in-out infinite;
+}
+
+@keyframes floatCute {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 36px rgba(255, 105, 180, 0.9);
+  }
+}
+
+.btn-group {
+  display: flex;
+  gap: 18px;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff7ab8, #ff2f92);
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #ffd1e8, #ff9acb);
+  color: #c7005d;
+  position: relative;
+  transition: none;
+  /* สำคัญมาก */
+}
+
+.tease-text {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  color: #ff2f92;
+  animation: popTease 0.25s ease;
+}
+
+@keyframes popTease {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.no-btn:active {
+  animation: shakeNo 0.2s;
+}
+
+@keyframes shakeNo {
+  0% {
+    left: 0;
+  }
+
+  25% {
+    left: -4px;
+  }
+
+  50% {
+    left: 4px;
+  }
+
+  75% {
+    left: -4px;
+  }
+
+  100% {
+    left: 0;
+  }
+}
+
+.no-btn::after {
+  content: "💗";
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  animation: heartPop 0.2s ease;
+}
+
+@keyframes heartPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.single-memory {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+  padding: 22px;
+  margin: 18px 0;
+  max-width: 500px;
+
+  box-shadow:
+    0 20px 45px rgba(255, 105, 180, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.6);
+
+  animation: fadeInSoft 0.8s ease;
+}
+
+.single-img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+
+  border-radius: 50px;
+  /* โค้งมนมากขึ้น */
+  background: #ffe6f3;
+  padding: 12px;
+  margin: 16px 0;
+
+  box-shadow:
+    0 16px 35px rgba(255, 105, 180, 0.4),
+    inset 0 0 18px rgba(255, 255, 255, 0.6);
+
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+
+.memory-text {
+  font-size: 15px;
+  color: #c7005d;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+.media-page {
+  text-align: center;
+  animation: fadeInSoft 1s ease;
+}
+
+.media-title {
+  margin-bottom: 14px;
+}
+
+.media-frame {
+  position: relative;
+  width: 300px;
+  height: 420px;
+  margin: 0 auto 18px;
+  border-radius: 28px;
+  overflow: hidden;
+
+  background: linear-gradient(145deg, #ffe6f3, #ffd1e8);
+  box-shadow:
+    0 24px 60px rgba(255, 47, 146, 0.45),
+    inset 0 0 24px rgba(255, 255, 255, 0.7);
+
+  transition: box-shadow 0.6s ease;
+}
+
+.media-frame.glow {
+  box-shadow:
+    0 0 40px rgba(255, 105, 180, 0.9),
+    0 30px 80px rgba(255, 47, 146, 0.6);
+}
+
+.media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-controls {
+  margin-top: 10px;
+}
+
+.play-btn {
+  animation: pulseBtn 1.4s ease-in-out infinite;
+}
+
+.continue-btn {
+  animation: popIn 0.4s ease;
+}
+
+.media-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+
+  border-radius: 32px;
+  padding: 28px 24px;
+  max-width: 360px;
+
+  box-shadow:
+    0 30px 70px rgba(255, 47, 146, 0.35),
+    inset 0 0 22px rgba(255, 255, 255, 0.7);
+
+  animation: popIn 0.6s ease;
+}
